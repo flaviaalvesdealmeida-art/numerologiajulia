@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Numerológico · Júlia Dassi Bedin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D4A0;
+    --gold-pale: #F9F3E3;
+    --deep: #1A1410;
+    --mid: #3D2E1E;
+    --text: #2C2015;
+    --muted: #7A6A55;
+    --line: rgba(201,168,76,0.25);
+    --bg: #FDFAF4;
+    --section-bg: #FBF6EC;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* CAPA */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background: var(--deep);
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .cover-mandala {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 2.5rem;
+    opacity: 0.85;
+  }
+
+  .cover h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cover .subtitle {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 3rem;
+    opacity: 0.5;
+  }
+
+  .cover-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(232,212,160,0.7);
+    max-width: 520px;
+    line-height: 1.9;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* SEÇÕES */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 400;
+    color: var(--mid);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .section h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .number-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    margin-bottom: 1.2rem;
+    color: var(--text);
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .story-quote {
+    border-left: 2px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--mid);
+    line-height: 1.8;
+    background: var(--gold-pale);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* GRID DE PONTOS */
+  .points-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .point-card {
+    background: var(--section-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .point-card .point-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .point-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* LISTA DE AÇÃO */
+  .action-list {
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+
+  .action-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .action-list li:last-child {
+    border-bottom: none;
+  }
+
+  .action-list li::before {
+    content: '◇';
+    color: var(--gold);
+    font-size: 0.7rem;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  /* CICLOS */
+  .ciclos-wrap {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ciclo-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+  }
+
+  .ciclo-num {
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    background: var(--gold-pale);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .ciclo-num span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .ciclo-num small {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .ciclo-text {
+    padding-top: 0.3rem;
+  }
+
+  .ciclo-text strong {
+    display: block;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--mid);
+    margin-bottom: 0.3rem;
+  }
+
+  .ciclo-text p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* CORES */
+  .cores-row {
+    display: flex;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .cor-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 40px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--section-bg);
+  }
+
+  .cor-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* DIAS FAVORÁVEIS */
+  .dias-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+  }
+
+  .dia-pill {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  /* NOME SOCIAL */
+  .nome-social-box {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--deep);
+    border-radius: 12px;
+    margin: 2rem 0;
+  }
+
+  .nome-social-box .nome {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .nome-social-box p {
+    color: rgba(232,212,160,0.6);
+    font-size: 0.88rem;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* PASSOS */
+  .steps {
+    counter-reset: step;
+    margin: 1.5rem 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-top: 0.1rem;
+  }
+
+  .step p {
+    font-size: 0.95rem;
+    margin: 0;
+    padding-top: 0.4rem;
+    color: var(--text);
+  }
+
+  /* KARMA */
+  .karma-block {
+    background: var(--gold-pale);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .karma-block .karma-title {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .karma-block p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--deep);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .footer p {
+    color: rgba(232,212,160,0.5);
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer .sign {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* RESPONSIVO */
+  @media (max-width: 560px) {
+    .points-grid { grid-template-columns: 1fr; }
+    .ciclo-item { grid-template-columns: 60px 1fr; }
+    .container { padding: 0 1.2rem; }
+  }
+
+  /* ORNAMENTO */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0.5;
+    margin: 2rem 0;
+    letter-spacing: 0.5em;
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <svg class="cover-mandala" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="58" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+    <circle cx="60" cy="60" r="45" stroke="#C9A84C" stroke-width="0.5" opacity="0.6"/>
+    <circle cx="60" cy="60" r="30" stroke="#C9A84C" stroke-width="0.8" opacity="0.8"/>
+    <circle cx="60" cy="60" r="6" fill="#C9A84C" opacity="0.7"/>
+    <g stroke="#C9A84C" stroke-width="0.6" opacity="0.5">
+      <line x1="60" y1="2" x2="60" y2="30"/>
+      <line x1="60" y1="90" x2="60" y2="118"/>
+      <line x1="2" y1="60" x2="30" y2="60"/>
+      <line x1="90" y1="60" x2="118" y2="60"/>
+      <line x1="19" y1="19" x2="40" y2="40"/>
+      <line x1="80" y1="80" x2="101" y2="101"/>
+      <line x1="101" y1="19" x2="80" y2="40"/>
+      <line x1="40" y1="80" x2="19" y2="101"/>
+    </g>
+    <circle cx="60" cy="2" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="60" cy="118" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="2" cy="60" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="118" cy="60" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="19" cy="19" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="101" cy="101" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="101" cy="19" r="2" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="19" cy="101" r="2" fill="#C9A84C" opacity="0.6"/>
+  </svg>
+
+  <h1>Júlia Dassi Bedin</h1>
+  <p class="subtitle">Seu Estudo Numerológico · 01 de setembro de 1998</p>
+  <div class="cover-divider"></div>
+  <p class="cover-intro">
+    Este não é apenas um mapa de números.<br>
+    É um espelho da sua alma — um guia que revela quem você veio ser,<br>
+    o que veio aprender e qual caminho pertence a você.
+  </p>
+</div>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="container">
+
+  <!-- DIA DE NASCIMENTO -->
+  <div class="section">
+    <p class="section-label">Essência</p>
+    <h2>Você nasceu no <em>Dia 1</em></h2>
+    <div class="number-badge">1</div>
+
+    <p>Imagine uma chama que acende antes mesmo de pedir permissão. Esse é o espírito do número 1: uma energia pioneira, que não espera pelo mundo — ela simplesmente começa.</p>
+
+    <p>Você carrega essa chama desde o primeiro momento em que chegou ao mundo. Júlia, o número do seu dia de nascimento revela os dons que vieram com você — aqueles que nenhuma circunstância pode apagar, porque são parte da sua própria natureza.</p>
+
+    <div class="story-quote">
+      "Nasci no dia 1 — e o 1 não segue, ele lidera. Não imita, ele cria. Não espera, ele age."
+    </div>
+
+    <p>Você tem raciocínio rápido, força criativa genuína e a capacidade de articular ideias com inteligência. Gosta de pessoas que te estimulam, de ambientes que te desafiam e de projetos que ainda não existem.</p>
+
+    <p>O ponto de atenção do 1 é conhecer seus próprios limites: a tendência à impaciência, ao autoritarismo e à dificuldade de delegar podem criar obstáculos onde haveria harmonia. Aprender que liderar não é controlar — é inspirar — é o seu maior presente a si mesma.</p>
+
+    <div class="points-grid">
+      <div class="point-card">
+        <p class="point-label">✦ Seus dons naturais</p>
+        <p>Liderança, criatividade, otimismo, raciocínio lógico, independência e senso de progresso.</p>
+      </div>
+      <div class="point-card">
+        <p class="point-label">◇ Pontos de crescimento</p>
+        <p>Impaciência, tendência ao egocentrismo e dificuldade em terminar o que começou. Perceba e trabalhe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTIVAÇÃO -->
+  <div class="section">
+    <p class="section-label">Motivação Interior</p>
+    <h2>O que move você por dentro — <em>Número 9</em></h2>
+    <div class="number-badge">9</div>
+
+    <p>Há pessoas que trabalham pelo dinheiro, outras pela fama, e há aquelas que, mesmo sem saber explicar, sentem que precisam fazer algo que importe. Júlia, você é do terceiro grupo.</p>
+
+    <p>O número 9 é a vibração da completude, do amor universal, da busca por conhecimento e pelo bem coletivo. Ele é calculado a partir das vogais do seu nome — aquelas letras que carregam o som mais profundo da sua voz — e revela o que te move nos momentos em que ninguém está assistindo.</p>
+
+    <div class="story-quote">
+      "Por fora, alguém pode te ver tomando decisões práticas. Por dentro, você está sempre perguntando: isso serve a algo maior?"
+    </div>
+
+    <p>Você é generosa, carismática e tem uma percepção quase intuitiva sobre as pessoas e situações. Quando bem desenvolvida, essa energia te transforma em guia natural — alguém que ensina, inspira e conecta os outros com o que é essencial.</p>
+
+    <p>O maior cuidado do 9 é não se isolar quando se sente incompreendida. A tentação de se fechar quando o mundo não acompanha seu ritmo é real. Mas o antídoto também é claro: viajar, conectar, compartilhar. O 9 floresce no contato com o diverso.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <p><strong style="font-weight:500; color:var(--mid)">O que fazer:</strong> Cultive o movimento. Conheça pessoas novas, explore ambientes diferentes, explore o mundo além da sua zona de conforto. Quando você se permite isso, seus talentos chegam ao nível do genial.</p>
+  </div>
+
+  <!-- IMPRESSÃO -->
+  <div class="section">
+    <p class="section-label">Como você é vista</p>
+    <h2>A imagem que você projeta — <em>Número 7</em></h2>
+    <div class="number-badge">7</div>
+
+    <p>Existe uma aura ao redor das pessoas do 7. Elas não precisam falar muito para que os outros sintam que há algo diferente, profundo, quase misterioso nelas. Júlia, essa é a impressão que você causa.</p>
+
+    <p>O número de Impressão — calculado pelas consoantes do seu nome — descreve como o mundo te percebe. E o mundo te vê como alguém refinada, pensativa, com uma inteligência que não se exibe, mas que se faz sentir.</p>
+
+    <div class="story-quote">
+      "Você não precisa dizer que sabe — as pessoas simplesmente percebem que você sabe."
+    </div>
+
+    <p>Há uma natureza meditativa, quase solitária, convivendo com um desejo genuíno de conexão. Você é sincera e honesta, e espera o mesmo dos outros — o que, às vezes, pode gerar decepções quando o mundo não responde na mesma frequência.</p>
+
+    <p><strong style="font-weight:500; color:var(--mid)">Para equilibrar:</strong> Pratique aceitar as pessoas como elas são, sem exigir o mesmo padrão de profundidade que você carrega. Nem todos vibram na mesma frequência — e isso não é um problema a resolver, apenas uma realidade a acolher.</p>
+  </div>
+
+  <!-- EXPRESSÃO -->
+  <div class="section">
+    <p class="section-label">Sua maneira de agir</p>
+    <h2>Como você se expressa no mundo — <em>Número 7</em></h2>
+    <div class="number-badge">7</div>
+
+    <p>Se a motivação é o combustível e a impressão é a embalagem, a expressão é o motor em movimento: é a sua maneira real de agir, escolher e se relacionar com o mundo.</p>
+
+    <p>Com o número 7 dominando também a sua expressão, há uma consistência poderosa na sua forma de ser: você é a mesma por dentro e por fora. O que sente, pensa e faz tende a estar alinhado — e isso é raro.</p>
+
+    <div class="story-quote">
+      "O 7 é o número da realeza e do triunfo. Você não precisa se rebaixar para se encaixar — você foi feita para elevar."
+    </div>
+
+    <p>Você tem intuição aguçada, discernimento apurado e um sexto sentido que lê pessoas e situações com rapidez. Quando se permite confiar nessa percepção, as escolhas que você faz são quase sempre certeiras.</p>
+
+    <p>A jornada aqui é sair da zona de conforto, contribuir com projetos que beneficiem outras pessoas e meditar — não necessariamente no sentido formal, mas cultivar momentos de silêncio que alimentam seu eu interior.</p>
+  </div>
+
+  <!-- DESTINO -->
+  <div class="section">
+    <p class="section-label">Propósito de vida</p>
+    <h2>O caminho que o universo traçou para você — <em>Destino 1</em></h2>
+    <div class="number-badge">1</div>
+
+    <p>Imagine que você embarca em um avião. O destino já está programado. Você pode escolher a poltrona, o que comer, com quem conversar durante o voo — mas o aeroporto de chegada é aquele. Esse é o seu Número de Destino: o lugar para onde sua vida aponta.</p>
+
+    <p>Júlia, seu destino vibra no número 1. Isso significa que você veio para inaugurar, liderar, criar o que ainda não existe. Você não foi feita para seguir receitas prontas — você foi feita para escrevê-las.</p>
+
+    <div class="story-quote">
+      "Quando você está alinhada com seu destino, as coisas não apenas acontecem — elas acontecem com uma naturalidade que surpreende até você."
+    </div>
+
+    <p>Pessoas com destino 1 que estão no caminho certo se destacam com facilidade. São reconhecidas. São as primeiras. São lembradas. Mas há um aviso importante: esse caminho exige que você aprenda a liderar com compaixão, não com imposição.</p>
+
+    <p>Se houver bloqueios na vida — projetos que não avançam, caminhos que travam — pergunte-se honestamente: estou seguindo meu próprio caminho, ou estou tentando me encaixar no de alguém?</p>
+
+    <div class="points-grid">
+      <div class="point-card">
+        <p class="point-label">✦ Forças do destino 1</p>
+        <p>Iniciativa, inovação, liderança natural, inteligência elevada e capacidade de execução.</p>
+      </div>
+      <div class="point-card">
+        <p class="point-label">◇ Armadilhas a evitar</p>
+        <p>Arrogância, tendência ditatorial, autocrítica excessiva e dificuldade de ouvir.</p>
+      </div>
+    </div>
+
+    <p><strong style="font-weight:500; color:var(--mid)">O que fazer:</strong> Busque autonomia. Trabalhe por conta própria ou em posições de liderança. Aprenda a ouvir antes de decidir — e deixe que sua criatividade, não sua teimosia, guie os passos.</p>
+  </div>
+
+  <!-- MISSÃO -->
+  <div class="section">
+    <p class="section-label">Missão de vida</p>
+    <h2>O que você veio construir e compartilhar — <em>Missão 8</em></h2>
+    <div class="number-badge">8</div>
+
+    <p>Se o destino é o aeroporto de chegada, a missão é o propósito da viagem. É aquilo que você veio fazer quando chegar lá.</p>
+
+    <p>Júlia, sua missão é o 8 — a vibração da justiça, do poder, da prosperidade e da liderança no mundo material. Você tem uma vocação natural para os negócios, para a gestão, para estruturar e fazer crescer.</p>
+
+    <div class="story-quote">
+      "A missão 8 não é sobre acumular. É sobre construir algo que dure, que seja justo, que prospere — e depois compartilhar essa prosperidade com generosidade."
+    </div>
+
+    <p>Você é resiliente de um jeito que nem sempre percebe. Quando algo desmorona, você tem a capacidade de encontrar uma nova saída que outros não veriam. Isso é um dom.</p>
+
+    <ul class="action-list">
+      <li>Na carreira: busque posições de liderança, gestão ou empreendedorismo. Ambientes que te permitam criar múltiplas fontes de renda.</li>
+      <li>No desafio: equilibre poder com liberdade. Aprenda a delegar sem deixar de liderar.</li>
+      <li>Na prosperidade: o dinheiro circula para quem o compartilha. Pratique a generosidade como princípio, não como exceção.</li>
+      <li>Na espiritualidade: não sacrifique relacionamentos em nome de conquistas materiais. A vida plena precisa das duas coisas.</li>
+    </ul>
+  </div>
+
+  <!-- TALENTO OCULTO -->
+  <div class="section">
+    <p class="section-label">Dom Secreto</p>
+    <h2>O talento que desperta em você — <em>Número 7</em></h2>
+    <div class="number-badge">7</div>
+
+    <p>Há um dom que não nasce totalmente desenvolvido. Ele vai se revelando entre os 21 e 28 anos, como uma segunda camada de quem você é — mais profunda, mais refinada do que aquela que o mundo já conhecia.</p>
+
+    <p>Seu talento oculto é o 7, ligado à energia da Lua. Enquanto o Sol brilha para fora, a Lua cuida do interior — da intuição, do autoconhecimento, das visões que chegam quando o mundo está quieto.</p>
+
+    <div class="story-quote">
+      "Você pode ter visões através dos seus sonhos — e na maioria das vezes, elas são proféticas ou orientadoras. Preste atenção nelas."
+    </div>
+
+    <p>Esse talento te coloca em um lugar especial: a capacidade de acessar verdades que outros simplesmente não veem. Use-o com cuidado e com consciência.</p>
+  </div>
+
+  <!-- CICLOS DA VIDA -->
+  <div class="section">
+    <p class="section-label">Fases da Vida</p>
+    <h2>Os três grandes <em>ciclos da sua jornada</em></h2>
+
+    <p>Sua vida está organizada em três grandes fases, cada uma com sua própria vibração, desafios e possibilidades. Conhecê-las é como ter acesso ao mapa do terreno antes de iniciar a caminhada.</p>
+
+    <div class="ciclos-wrap">
+      <div class="ciclo-item">
+        <div class="ciclo-num">
+          <span>9</span>
+          <small>1998–2034</small>
+        </div>
+        <div class="ciclo-text">
+          <strong>Primeiro Ciclo — Formação</strong>
+          <p>O mais intenso entre os primeiros ciclos. Muita tensão, muita sensibilidade, mas também grandes oportunidades de aprendizado. Você é uma alma que sente profundamente, e isso pode gerar mal-entendidos — especialmente na infância e adolescência. A chave aqui é não casar cedo e construir uma base profissional sólida antes de entrar no próximo ciclo.</p>
+        </div>
+      </div>
+
+      <div class="ciclo-item">
+        <div class="ciclo-num">
+          <span>1</span>
+          <small>2034–2061</small>
+        </div>
+        <div class="ciclo-text">
+          <strong>Segundo Ciclo — Produção</strong>
+          <p>Este é o seu tempo de florescer. O número 1 no ciclo central da vida pede ambição com consciência, estudo, dedicação e busca constante pela independência. É o período para construir, consolidar e se estabelecer em todos os sentidos — profissional, social, financeiro.</p>
+        </div>
+      </div>
+
+      <div class="ciclo-item">
+        <div class="ciclo-num">
+          <span>9</span>
+          <small>2061–∞</small>
+        </div>
+        <div class="ciclo-text">
+          <strong>Terceiro Ciclo — Colheita</strong>
+          <p>O 9 volta, agora como sabedoria. É uma fase de retiro, aprendizado profundo, cultivo da tolerância e do amor pela humanidade. Você chegará aqui com muito para oferecer ao mundo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANO PESSOAL -->
+  <div class="section">
+    <p class="section-label">Momento Atual</p>
+    <h2>Você está no <em>Ano Pessoal 1</em> — O Plantio</h2>
+    <div class="number-badge">1</div>
+
+    <p>Este é um ano de começos. De plantar sementes que vão crescer pelos próximos nove anos. O tom que você der para este período — a coragem que tiver, as decisões que tomar, as coisas que inaugurar — vai definir o ciclo que vem.</p>
+
+    <div class="story-quote">
+      "Ano 1 pede iniciativa. Não espere o momento perfeito — ele não vem. Crie, comece, plante. O crescimento vem depois."
+    </div>
+
+    <p>O maior inimigo do ano 1 é a procrastinação. Se você se encontrar adiando, sabendo que precisa agir, reconheça esse padrão e o enfrente com a coragem que te define.</p>
+
+    <p>Seu <strong style="font-weight:500">mês pessoal é 6</strong> — um mês de serenidade, rotina e equilíbrio. Evite começar novos projetos agora; prefira organizar o que já existe antes de dar o próximo passo grande.</p>
+  </div>
+
+  <!-- LIÇÕES CÁRMICAS -->
+  <div class="section">
+    <p class="section-label">Aprendizados da Alma</p>
+    <h2>O que você veio aprender — <em>Lições Cármicas 6, 7 e 9</em></h2>
+
+    <p>As lições cármicas não são punições. São como matérias que ficaram incompletas em existências anteriores e que voltaram com você — para que desta vez você possa concluí-las.</p>
+
+    <p>A boa notícia? Ao apenas ler e tomar consciência delas, você já começa a trabalhar sua cura.</p>
+
+    <div class="karma-block">
+      <p class="karma-title">Lição 6 — Família e Responsabilidade</p>
+      <p>Em algum momento do seu passado, houve ausência onde deveria haver presença. Nesta vida, você está aqui para aprender o valor dos vínculos, das obrigações assumidas e do cuidado genuíno com aqueles ao seu redor. Atenção: algumas pessoas podem sobrecarregar você com exigências justamente para que essa lição seja aprendida. Tenha compaixão — por elas e por você.</p>
+    </div>
+
+    <div class="karma-block">
+      <p class="karma-title">Lição 7 — Espiritualidade e Decisão</p>
+      <p>Esta lição te convida a desenvolver fé a partir do conhecimento, não do dogma. Estude, aprofunde-se, pratique a espiritualidade com seriedade. A indecisão, quando presente, é o sinal de que esta lição ainda pede atenção. Cultive a disciplina e o sentido do seu existir.</p>
+    </div>
+
+    <div class="karma-block">
+      <p class="karma-title">Lição 9 — Compaixão e Generosidade</p>
+      <p>A frieza emocional pertence ao passado. Nesta existência, sua tarefa é cultivar amor, compaixão e solidariedade como práticas diárias. Perdoar, ajudar, compartilhar — não como sacrifício, mas como expressão da sua evolução. O que você oferece ao mundo retorna para você multiplicado.</p>
+    </div>
+  </div>
+
+  <!-- DÍVIDAS CÁRMICAS -->
+  <div class="section">
+    <p class="section-label">Dívidas Cármicas</p>
+    <h2>Padrões repetitivos que pedem <em>atenção</em> — 16 e 19</h2>
+
+    <p>Se existem situações na sua vida que parecem se repetir sem motivo aparente — traições, dificuldades financeiras, conflitos de poder — saiba que há um propósito nisso. As dívidas cármicas são a lei de causa e efeito em ação.</p>
+
+    <div class="karma-block">
+      <p class="karma-title">Dívida 16 — Vaidade e Orgulho</p>
+      <p>Esta dívida aponta para um orgulho excessivo do passado que agora pode se manifestar como decepções com pessoas próximas, dificuldades afetivas ou financeiras, e a sensação de trabalhar muito sem colher os frutos esperados. A cura está na humildade genuína, na justiça e na solidariedade com o próximo. Ande na retidão — não como fardo, mas como escolha.</p>
+    </div>
+
+    <div class="karma-block">
+      <p class="karma-title">Dívida 19 — Equilíbrio e Responsabilidade</p>
+      <p>O número do equilíbrio. Ele chama à honestidade radical, à tolerância e ao menos egoísmo. Tudo que foi plantado de forma injusta no passado está sendo ressignificado agora. A vida honesta, reta e amorosa é o caminho para equilibrar essa conta — e o sucesso vem como consequência natural disso.</p>
+    </div>
+  </div>
+
+  <!-- NOME SOCIAL -->
+  <div class="section">
+    <p class="section-label">Nova Vibração</p>
+    <h2>Seu novo nome social — <em>a chave para o equilíbrio</em></h2>
+
+    <p>Júlia, cada letra do seu nome carrega uma frequência. E essas frequências interagem com todas as energias que mapeamos até aqui. Quando o nome está desequilibrado, ele pode amplificar padrões que já queremos superar.</p>
+
+    <p>Por isso, após o estudo das suas energias, o nome social foi harmonizado para você:</p>
+
+    <div class="nome-social-box">
+      <p class="nome">Júlia Dassi</p>
+      <p>Seu novo nome social — equilibrado, limpo e pronto para vibrar na frequência da prosperidade.</p>
+    </div>
+
+    <p>Observe que a pronúncia não muda — apenas a escrita. Este nome, sem as sequências negativas do nome completo (que incluíam 888 e 111), carrega apenas energias favoráveis.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Atualize suas redes sociais (Instagram, WhatsApp, TikTok, Facebook) para <strong style="font-weight:500">Júlia Dassi</strong></p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Use este nome como sua assinatura em e-mails, contratos e tudo que puder.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>Pratique sua assinatura por <strong style="font-weight:500">21 dias consecutivos</strong> em um caderno. Isso fixa a nova vibração no seu campo energético.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORES E DIAS -->
+  <div class="section">
+    <p class="section-label">Guia Prático</p>
+    <h2>Cores favoráveis e <em>dias de poder</em></h2>
+
+    <p>Tudo no universo vibra — e você pode usar essas vibrações a seu favor no dia a dia.</p>
+
+    <p style="font-weight:500; color:var(--mid); margin-bottom: 0.8rem;">Suas cores de harmonia:</p>
+    <div class="cores-row">
+      <div class="cor-chip"><div class="cor-dot" style="background:#4CAF50;"></div>Verde</div>
+      <div class="cor-chip"><div class="cor-dot" style="background:#FFC107;"></div>Amarelo</div>
+      <div class="cor-chip"><div class="cor-dot" style="background:#FFFFFF; border:1px solid #ddd;"></div>Branco</div>
+      <div class="cor-chip"><div class="cor-dot" style="background:#9E9E9E;"></div>Cinza</div>
+      <div class="cor-chip"><div class="cor-dot" style="background:#87CEEB;"></div>Azul claro</div>
+    </div>
+
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:2rem">Evite cores muito escuras — elas tendem a pesar nas suas energias.</p>
+
+    <p style="font-weight:500; color:var(--mid); margin-bottom: 0.8rem;">Seus dias favoráveis para decisões importantes:</p>
+    <div class="dias-grid">
+      <div class="dia-pill">1</div>
+      <div class="dia-pill">5</div>
+      <div class="dia-pill">10</div>
+      <div class="dia-pill">11</div>
+      <div class="dia-pill">16</div>
+      <div class="dia-pill">17</div>
+      <div class="dia-pill">22</div>
+      <div class="dia-pill">23</div>
+      <div class="dia-pill">28</div>
+      <div class="dia-pill">29</div>
+    </div>
+    <p style="font-size:0.88rem; color:var(--muted);">Marque entrevistas, assinatura de contratos, reuniões e decisões importantes nesses dias.</p>
+  </div>
+
+  <!-- AMOR -->
+  <div class="section">
+    <p class="section-label">Amor e Relacionamentos</p>
+    <h2>Como você ama — e quem <em>complementa você</em></h2>
+
+    <p>Júlia, você é seletiva no amor — e não há nada de errado nisso. Você preserva o conforto e a estabilidade, e só se entrega quando sente que o terreno é seguro.</p>
+
+    <div class="points-grid">
+      <div class="point-card">
+        <p class="point-label">✦ Números que te atraem</p>
+        <p>1 e 4 — os mais compatíveis. Com esses números, o amor flui com naturalidade, cumplicidade e harmonia profunda.</p>
+      </div>
+      <div class="point-card">
+        <p class="point-label">◇ Números que vibram com você</p>
+        <p>2 — forte atração e paixão, mas que exige maturidade de ambas as partes para durar.</p>
+      </div>
+    </div>
+
+    <p>O conselho mais importante: deixe sua intuição guiar as escolhas amorosas. Você tem uma capacidade rara de ler intenções — confie nela. E lembre-se: relacionamentos não são apenas sobre quem chega, mas sobre quem fica quando a vida fica difícil.</p>
+  </div>
+
+  <!-- CONCLUSÃO -->
+  <div class="section">
+    <p class="section-label">Para encerrar</p>
+    <h2>Você tem em mãos um <em>manual da sua própria vida</em></h2>
+
+    <p>Tudo que você leu aqui não é destino imutável. É uma bússola — um conjunto de informações que, quando usadas com consciência, podem transformar a forma como você navega pelas escolhas, relacionamentos, desafios e oportunidades.</p>
+
+    <div class="story-quote">
+      "Você não veio ao mundo para ser qualquer coisa. Veio para ser exatamente o que esse mapa descreve — uma líder com profundidade, uma criadora com propósito, uma alma que veio para fazer diferença."
+    </div>
+
+    <p>Use este estudo como referência. Volte a ele nos momentos de dúvida. Compartilhe com quem ama. E, acima de tudo: confie no processo da sua própria evolução.</p>
+
+    <ul class="action-list">
+      <li>Mude seu nome social nas redes para <strong style="font-weight:500">Júlia Dassi</strong></li>
+      <li>Pratique a assinatura por 21 dias consecutivos</li>
+      <li>Priorize suas decisões nos dias 1, 5, 10, 11, 16, 17, 22, 23, 28 e 29</li>
+      <li>Use cores claras — especialmente verde, amarelo e branco</li>
+      <li>Trabalhe suas lições cármicas 6, 7 e 9 conscientemente</li>
+      <li>Aja com coragem neste Ano Pessoal 1 — é hora de plantar</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- RODAPÉ -->
+<div class="footer">
+  <p>Estudo numerológico elaborado com carinho e dedicação por</p>
+  <p class="sign">Flávia Alves · Equilibrium Numerologia</p>
+  <p style="margin-top:1.5rem; font-size:0.75rem; letter-spacing:0.1em;">@Equi.librium12</p>
+</div>
+
+</body>
+</html>
